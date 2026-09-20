@@ -6,7 +6,7 @@ export const contact = {
   // Social URLs — update with real handles
   instagram: "https://instagram.com/wildflowertattoo.nl",
   tiktok: "https://tiktok.com/@wildflowertattoo",
-  facebook: "https://facebook.com/wildflowertattoo",
+  facebook: "https://www.facebook.com/wildflowertattoo.nl",
   // Studio
   studio: "Sapphire Ink Delft",
   addressLine1: "Molslaan 2",
