@@ -5,11 +5,13 @@ import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 import { sanityClient } from "@/lib/sanity";
 import { urlFor } from "@/lib/sanityImage";
+import { useLocale } from "@/lib/i18n";
 import heroImage from "@/src/assets/images/wildflowertattoolydiaszubert new homepage image.webp";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function HeroSection() {
+  const { t } = useLocale();
   const [heroUrl, setHeroUrl] = useState<string | null>(null);
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease, delay: 0.15 }}
         >
-          Wild Flower Tattoo
+          {t("home.title")}
         </motion.h1>
 
         <motion.div

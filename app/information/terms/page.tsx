@@ -9,6 +9,7 @@ import { useLocale } from "@/lib/i18n";
 import { motion } from "framer-motion";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/ui/FadeIn";
 import { sanityClient } from "@/lib/sanity";
+import { cmsImageProps } from "@/lib/sanityImage";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -17,12 +18,12 @@ export default function TermsPage() {
   const [cms, setCms] = useState<any>(null);
 
   useEffect(() => {
-    sanityClient.fetch(`*[_type == "termsPage"][0]`).then(setCms);
+    sanityClient.fetch(`*[_type == "termsPage"][0]`).then(setCms).catch(() => {});
   }, []);
 
   const lang = locale === "nl" ? "nl" : "en";
 
-  const intro = cms ? cms[`intro_${lang}`] : t("terms.intro");
+  const intro = cms?.[`intro_${lang}`] || t("terms.intro");
 
   const policyItems = cms?.policies
     ? cms.policies.map((p: any) => ({ title: p[`heading_${lang}`], text: p[`text_${lang}`] }))
@@ -83,7 +84,7 @@ export default function TermsPage() {
 
               <div className="overflow-hidden rounded-xl shadow-soft max-w-[300px]">
                 <Image
-                  src={botanicalImg}
+                  {...cmsImageProps(cms?.image1, botanicalImg, 600)}
                   alt="Colourful botanical tattoo by Lydia Szubert"
                   className="w-full h-auto object-cover"
                   sizes="(min-width: 1024px) 280px, 90vw"
@@ -178,7 +179,7 @@ export default function TermsPage() {
             <FadeIn delay={0.2} className="lg:col-span-5 flex items-center justify-center lg:justify-end lg:sticky lg:top-24">
               <div className="overflow-hidden rounded-xl shadow-soft max-w-[320px] w-full">
                 <Image
-                  src={cherryImg}
+                  {...cmsImageProps(cms?.image2, cherryImg, 700)}
                   alt="Cherry colour realism tattoo by Lydia Szubert"
                   className="w-full h-auto object-cover"
                   sizes="(min-width: 1024px) 320px, 90vw"
@@ -213,7 +214,7 @@ export default function TermsPage() {
 
               <div className="overflow-hidden rounded-xl shadow-soft max-w-[300px]">
                 <Image
-                  src={birdImg}
+                  {...cmsImageProps(cms?.image3, birdImg, 600)}
                   alt="Magpie colour realism tattoo by Lydia Szubert"
                   className="w-full h-auto object-cover"
                   sizes="(min-width: 1024px) 280px, 90vw"

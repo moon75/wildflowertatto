@@ -66,6 +66,9 @@ export const dictionary = {
         portrait: "Portrait tattoos",
         healed: "Healed tattoos",
       },
+      empty: "No pieces in this category yet.",
+      ctaHeading: "Interested in a custom piece?",
+      ctaText: "Reach out via WhatsApp to discuss your idea — no commitment required.",
     },
     faq: {
       hero: "FAQ",
@@ -170,6 +173,8 @@ export const dictionary = {
       termsText: "Please take a moment to read through the studio policies, deposit rules and booking conditions before getting in touch.",
       termsLink: "Read Terms & Conditions →",
       informationHeading: "Information",
+      title: "Wild Flower Tattoo",
+      viewPortfolio: "View full portfolio →",
     },
     contact: {
       heading: "Contact",
@@ -215,6 +220,13 @@ export const dictionary = {
     studio: {
       heading: "About the studio",
       button: "Visit Delft Blue Tattoo Studio →",
+    },
+    services: {
+      heading: "Services",
+      intro: "I am available to make all kinds of tattoos — from small, medium to big projects. If you are not sure whether I am the right artist for your needs, feel free to send me a message.",
+      customCta: "Start a conversation",
+      coverupCta: "View coverup portfolio",
+      correctCta: "View coverup portfolio",
     },
     footer: {
       sayHi: "Say hi!",
@@ -298,6 +310,9 @@ export const dictionary = {
         portrait: "Portret tattoos",
         healed: "Geheelde tattoos",
       },
+      empty: "Nog geen werk in deze categorie.",
+      ctaHeading: "Interesse in een ontwerp op maat?",
+      ctaText: "Stuur me een bericht via WhatsApp om je idee te bespreken — geheel vrijblijvend.",
     },
     faq: {
       hero: "FAQ",
@@ -402,6 +417,8 @@ export const dictionary = {
       termsText: "Lees de studioregels, aanbetalingsregels en boekingsvoorwaarden even door voordat je contact opneemt.",
       termsLink: "Lees de algemene voorwaarden →",
       informationHeading: "Informatie",
+      title: "Wild Flower Tattoo",
+      viewPortfolio: "Bekijk het volledige portfolio →",
     },
     contact: {
       heading: "Contact",
@@ -447,6 +464,13 @@ export const dictionary = {
     studio: {
       heading: "Over de studio",
       button: "Bezoek Delft Blue Tattoo Studio →",
+    },
+    services: {
+      heading: "Diensten",
+      intro: "Ik maak allerlei soorten tattoos — van kleine en middelgrote tot grote projecten. Twijfel je of ik de juiste artiest voor jouw idee ben? Stuur me gerust een bericht.",
+      customCta: "Stuur een bericht",
+      coverupCta: "Bekijk coverup portfolio",
+      correctCta: "Bekijk coverup portfolio",
     },
     footer: {
       sayHi: "Zeg hallo!",

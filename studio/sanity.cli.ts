@@ -5,4 +5,5 @@ export default defineCliConfig({
     projectId: "wkwwiwo5",
     dataset: "production",
   },
+  studioHost: "wildflower-tattoo",
 });

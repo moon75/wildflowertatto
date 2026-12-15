@@ -27,8 +27,6 @@ const staticServices = [
     body_nl: "Ik ben gespecialiseerd in het tot leven brengen van unieke tattoo-concepten — van kleine delicate details tot grote kleur realisme projecten. Elk aangepast stuk wordt speciaal voor jou getekend, met aandacht voor plaatsing, compositie en duurzaamheid.",
     href: contact.whatsappUrl,
     external: true,
-    cta_en: "Start a conversation",
-    cta_nl: "Stuur een bericht",
   },
   {
     key: "coverup" as const,
@@ -41,8 +39,6 @@ const staticServices = [
     body_nl: "Coverup tattoos vereisen meer tijd en voorbereiding dan een standaard tattoo. Ik beoordeel je bestaande tattoo en ontwerp een nieuw stuk dat werkt met het origineel, het maximale uit wat er al is haalt.",
     href: "/portfolio?cat=coverup",
     external: false,
-    cta_en: "View coverup portfolio",
-    cta_nl: "Bekijk coverup portfolio",
   },
   {
     key: "correct" as const,
@@ -55,8 +51,6 @@ const staticServices = [
     body_nl: "Ik kan verbeteringen aanbrengen aan tattoos die in de loop der tijd zijn vervaagd, uitgespreid of detail hebben verloren. Afhankelijk van de bestaande tattoo variëren de opties van een eenvoudige touch-up tot een volledige herwerking.",
     href: "/portfolio?cat=coverup",
     external: false,
-    cta_en: "View coverup portfolio",
-    cta_nl: "Bekijk coverup portfolio",
   },
 ];
 
@@ -90,7 +84,7 @@ export default function ServicesSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease }}
           >
-            Services
+            {t("services.heading")}
           </motion.h2>
           <motion.div
             className="mt-4 mx-auto h-px w-20 bg-sage/30"
@@ -106,7 +100,7 @@ export default function ServicesSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease, delay: 0.2 }}
           >
-            I am available to make all kinds of tattoos — from small, medium to big projects. If you are not sure whether I am the right artist for your needs, feel free to send me a message.
+            {t("services.intro")}
           </motion.p>
         </div>
 
@@ -123,7 +117,7 @@ export default function ServicesSection() {
             const title    = cms?.[`${service.key}Title_${lang}`]    || service[`title_${lang}`];
             const subtitle = cms?.[`${service.key}Subtitle_${lang}`] || service[`subtitle_${lang}`];
             const body     = cms?.[`${service.key}Body_${lang}`]     || service[`body_${lang}`];
-            const cta      = service[`cta_${lang}`];
+            const cta      = t(`services.${service.key}Cta`);
             const imgUrl   = cmsImg ? urlFor(cmsImg).width(700).auto("format").url() : null;
 
             return (

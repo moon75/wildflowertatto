@@ -12,6 +12,7 @@ const sectionTitles: Record<string, string> = {
   cta: "Buttons",
   specializations: "Specializations (home page)",
   healedTattoos: "Healed tattoos (home page)",
+  services: "Services (home page)",
   portfolio: "Portfolio",
   book: "How to book page",
   faq: "FAQ page",

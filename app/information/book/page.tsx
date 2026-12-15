@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useState, useEffect } from "react";
 import { useLocale } from "@/lib/i18n";
 import { contact } from "@/lib/contact";
 import { motion } from "framer-motion";
 import { FadeIn, FadeInStagger, FadeInItem } from "@/components/ui/FadeIn";
 import { sanityClient } from "@/lib/sanity";
+import { cmsImageProps } from "@/lib/sanityImage";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -32,10 +33,13 @@ export default function BookPage() {
   const [cms, setCms] = useState<any>(null);
 
   useEffect(() => {
-    sanityClient.fetch(`*[_type == "bookPage"][0]{ steps }`).then(setCms);
+    sanityClient.fetch(`*[_type == "bookPage"][0]{ steps, goodReferences, broadReferences, wrongPlacementPhotos, rightPlacementPhotos }`).then(setCms).catch(() => {});
   }, []);
 
   const lang = locale === "nl" ? "nl" : "en";
+  // Photos uploaded in the Studio replace the built-in examples.
+  const photos = (field: string, fallback: StaticImageData[]) =>
+    cms?.[field]?.length ? cms[field].map((img: any) => cmsImageProps(img, fallback[0], 900, true)) : fallback.map((src) => ({ src }));
   const step = (n: number, field: "heading" | "text") => {
     if (cms?.steps?.[n - 1]) return cms.steps[n - 1][`${field}_${lang}`] || cms.steps[n - 1][`${field}_en`];
     return t(`book.step${n}${field === "heading" ? "Heading" : "Text"}`);
@@ -148,10 +152,10 @@ export default function BookPage() {
                 <span className="text-sage font-bold text-base">✓</span> Good references — consistent style
               </p>
               <div className="grid grid-cols-3 gap-3">
-                {goodRefs.map((img, i) => (
+                {photos("goodReferences", goodRefs).map((img: any, i: number) => (
                   <div key={i} className="relative overflow-hidden rounded-lg shadow-soft aspect-[3/4] bg-bone">
                     <Image
-                      src={img}
+                      {...img}
                       alt={`Good tattoo reference example ${i + 1}`}
                       fill
                       className="object-cover object-center"
@@ -169,10 +173,10 @@ export default function BookPage() {
               <span className="text-red-400 font-bold text-base">✕</span> Too broad — mixed styles
             </p>
             <div className="grid grid-cols-3 gap-3">
-              {moreRefs.map((img, i) => (
+              {photos("broadReferences", moreRefs).map((img: any, i: number) => (
                 <div key={i} className="relative overflow-hidden rounded-lg shadow-soft aspect-[3/4] bg-bone">
                   <Image
-                    src={img}
+                    {...img}
                     alt={`Broad mixed reference example ${i + 4}`}
                     fill
                     className="object-cover object-center"
@@ -234,10 +238,10 @@ export default function BookPage() {
                     <span className="text-red-400 font-bold text-base">✕</span> Avoid
                   </p>
                   <div className="flex flex-col gap-3">
-                    {wrongPhotos.map((img, i) => (
+                    {photos("wrongPlacementPhotos", wrongPhotos).map((img: any, i: number) => (
                       <div key={i} className="relative overflow-hidden rounded-lg shadow-soft aspect-[4/3] bg-white">
                         <Image
-                          src={img}
+                          {...img}
                           alt={`Wrong placement photo example ${i + 1}`}
                           fill
                           className="object-cover object-center"
@@ -255,10 +259,10 @@ export default function BookPage() {
                     <span className="text-sage font-bold text-base">✓</span> Ideal
                   </p>
                   <div className="flex flex-col gap-3">
-                    {rightPhotos.map((img, i) => (
+                    {photos("rightPlacementPhotos", rightPhotos).map((img: any, i: number) => (
                       <div key={i} className="relative overflow-hidden rounded-lg shadow-soft aspect-[4/3] bg-white">
                         <Image
-                          src={img}
+                          {...img}
                           alt={`Good placement photo example ${i + 1}`}
                           fill
                           className="object-cover object-center"
