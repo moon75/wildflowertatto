@@ -15,7 +15,7 @@ type NavKey = "home" | "about" | "portfolio" | "aftercare" | "information" | "co
 type NavItem = {
   href: string;
   key: NavKey;
-  children?: { href: string; label: string }[];
+  children?: { href: string; labelKey: string }[];
 };
 
 const navItems: NavItem[] = [
@@ -27,9 +27,9 @@ const navItems: NavItem[] = [
     href: "/information",
     key: "information",
     children: [
-      { href: "/information/book", label: "How to Book" },
-      { href: "/information/faq", label: "FAQ" },
-      { href: "/information/terms", label: "Terms & Conditions" },
+      { href: "/information/book", labelKey: "nav.howToBook" },
+      { href: "/information/faq", labelKey: "nav.faq" },
+      { href: "/information/terms", labelKey: "nav.terms" },
     ],
   },
   { href: "/contact", key: "contact" },
@@ -120,7 +120,7 @@ export default function Header() {
                         >
                           {item.children.map((child) => (
                             <Link key={child.href} href={child.href} className="block px-4 py-2.5 text-[11px] tracking-[0.2em] uppercase text-ink/70 hover:text-sage hover:bg-sage/5 transition-colors">
-                              {child.label}
+                              {t(child.labelKey)}
                             </Link>
                           ))}
                         </motion.div>
@@ -233,7 +233,7 @@ export default function Header() {
                             {item.children.map((child) => (
                               <li key={child.href}>
                                 <Link href={child.href} className="text-[11px] tracking-[0.25em] uppercase text-ink/60 hover:text-sage transition-colors">
-                                  — {child.label}
+                                  — {t(child.labelKey)}
                                 </Link>
                               </li>
                             ))}

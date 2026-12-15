@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useLocale } from "@/lib/i18n";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const links = [
-  { href: "/information/book", label: "How to book" },
-  { href: "/information/faq", label: "FAQ" },
-  { href: "/information/terms", label: "Terms & conditions" },
+  { href: "/information/book", labelKey: "nav.howToBook" },
+  { href: "/information/faq", labelKey: "nav.faq" },
+  { href: "/information/terms", labelKey: "nav.terms" },
 ];
 
 export default function InformationSection() {
+  const { t } = useLocale();
   return (
     <section className="py-16 md:py-24 bg-bone">
       <div className="max-w-3xl mx-auto px-6 text-center">
@@ -24,7 +26,7 @@ export default function InformationSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.65, ease }}
         >
-          Information
+          {t("home.informationHeading")}
         </motion.h2>
 
         <motion.ul
@@ -44,7 +46,7 @@ export default function InformationSection() {
                 className="flex items-center justify-between gap-4 py-4 px-2 text-sage hover:text-sage-dark transition-colors group"
                 style={{ fontFamily: "var(--font-androgy), serif", fontSize: "clamp(1.15rem, 2.5vw, 1.6rem)" }}
               >
-                {link.label}
+                {t(link.labelKey)}
                 <span className="text-sage/40 group-hover:text-sage group-hover:translate-x-1 transition-all text-lg leading-none">›</span>
               </Link>
             </motion.li>

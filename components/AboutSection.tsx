@@ -20,10 +20,11 @@ export default function AboutSection() {
   }, []);
 
   const lang = locale === "nl" ? "nl" : "en";
-  const p1 = cms ? cms[`p1_${lang}`] : t("about.p1");
-  const p2 = cms ? cms[`p2_${lang}`] : t("about.p2");
-  const p3 = cms ? cms[`p3_${lang}`] : t("about.p3");
-  const heading = cms ? cms[`heading_${lang}`] : t("about.heading");
+  // Each field falls back to the built-in text, so an empty CMS field never blanks the page.
+  const p1 = cms?.[`p1_${lang}`] || t("about.p1");
+  const p2 = cms?.[`p2_${lang}`] || t("about.p2");
+  const p3 = cms?.[`p3_${lang}`] || t("about.p3");
+  const heading = cms?.[`heading_${lang}`] || t("about.heading");
   const img1Url = cms?.image1 ? urlFor(cms.image1).width(600).auto("format").url() : null;
   const img2Url = cms?.image2 ? urlFor(cms.image2).width(600).auto("format").url() : null;
 
