@@ -8,9 +8,9 @@ export const contact = {
   tiktok: "https://tiktok.com/@wildflowertattoo",
   facebook: "https://www.facebook.com/wildflowertattoo.nl",
   // Studio
-  studio: "Sapphire Ink Delft",
-  addressLine1: "Molslaan 2",
+  studio: "Delft Blue Tattoo",
+  addressLine1: "Breestraat 26",
   addressLine2: "Delft",
-  addressLine3: "2611BM",
-  mapsQuery: "Molslaan 2, 2611BM Delft, Netherlands",
+  addressLine3: "2611RG",
+  mapsQuery: "Breestraat 26, 2611RG Delft, Netherlands",
 } as const;

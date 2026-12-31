@@ -39,7 +39,11 @@ function leafField(name: string, english: string): FieldDefinition {
     name,
     title: humanize(name),
     type: long ? "localizedText" : "localizedString",
-    description: slots ? `Keep ${slots.join(" and ")} in the text: it is filled in automatically.` : undefined,
+    // Show the built-in English text, so an empty field can still be recognised.
+    description: [
+      `Built-in text: "${english.length > 140 ? `${english.slice(0, 140).trimEnd()}…` : english}"`,
+      slots ? `Keep ${slots.join(" and ")} in the text: it is filled in automatically.` : "",
+    ].join(" "),
   });
 }
 
